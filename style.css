@@ -12,3 +12,16 @@ canvas {
   height: 100vh;
   cursor: crosshair;
 }
+
+#health-bar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: 200px;
+  height: 16px;
+  border: 2px solid #fff;
+  background: #222;
+  z-index: 10;
+}
+
+#health-fill { height: 100%; width: 100%; background: #2ecc71; transition: width 0.15s; }
