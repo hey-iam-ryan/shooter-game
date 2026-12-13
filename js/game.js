@@ -29,6 +29,8 @@ function saveBest(value) {
   }
 }
 
+export { PLAYER };
+
 export function createGame(input) {
   const game = {
     state: 'menu', // menu | playing | paused | over
