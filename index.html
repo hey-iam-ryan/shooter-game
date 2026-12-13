@@ -11,15 +11,5 @@
   <canvas id="game"></canvas>
   <div id="health-bar"><div id="health-fill"></div></div>
   <script type="module" src="js/main.js"></script>
-  <script>
-    let health = 100;
-    const fill = document.getElementById('health-bar').firstElementChild;
-    fill.style.width = health + '%';
-    function takeDamage() {
-      health = Math.max(0, health - 10);
-      fill.style.width = health + '%';
-    }
-    window.takeDamage = takeDamage;
-  </script>
 </body>
 </html>

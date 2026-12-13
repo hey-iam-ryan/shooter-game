@@ -24,4 +24,4 @@ canvas {
   z-index: 10;
 }
 
-#health-fill { height: 100%; width: 100%; background: #2ecc71; transition: width 0.15s; }
+#health-fill { height: 100%; width: 100%; background: #2ecc71; }

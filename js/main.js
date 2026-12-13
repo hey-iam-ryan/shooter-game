@@ -1,5 +1,5 @@
 import { createInput } from './input.js';
-import { createGame } from './game.js';
+import { createGame, PLAYER } from './game.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -19,12 +19,20 @@ resize();
 // Exposed for debugging and automated browser checks.
 window.__game = game.state;
 
+const healthFill = document.getElementById('health-fill');
+let lastWidth = '';
 let last = performance.now();
 function frame(now) {
   // Clamp dt so a backgrounded tab does not teleport everything on return.
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   game.update(dt);
+  const p = game.state.player;
+  const pct = p ? Math.max(0, (p.hp / PLAYER.maxHp) * 100) + '%' : '100%';
+  if (pct !== lastWidth) {
+    healthFill.style.width = pct;
+    lastWidth = pct;
+  }
   game.render(ctx);
   requestAnimationFrame(frame);
 }
